@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class PaystationGateway
     {
         public function info()

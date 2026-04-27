@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class BkashApiTokenizedGateway
     {
         public function info()

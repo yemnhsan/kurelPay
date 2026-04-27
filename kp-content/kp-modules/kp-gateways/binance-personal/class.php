@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class BinancePersonalGateway
     {
         public function info()

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class PathaopayMerchantApiGateway
     {
         public function info()

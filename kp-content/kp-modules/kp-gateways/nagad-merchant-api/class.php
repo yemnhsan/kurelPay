@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     use Xenon\NagadApi\Base;
     use Xenon\NagadApi\Exception\NagadPaymentException;
     use Xenon\NagadApi\Helper;

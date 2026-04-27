@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class AamarpayGateway
     {
         public function info()

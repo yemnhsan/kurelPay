@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class EpsGateway
     {
         public function info()

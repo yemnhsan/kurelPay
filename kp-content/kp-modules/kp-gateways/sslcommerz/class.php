@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class SslcommerzGateway
     {
         public function info()

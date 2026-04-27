@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class StripeGateway
     {
         public function info()

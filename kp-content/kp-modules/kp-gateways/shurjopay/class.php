@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     class ShurjopayGateway
     {
         public function info()
