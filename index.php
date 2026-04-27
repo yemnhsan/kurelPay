@@ -2,24 +2,24 @@
     declare(strict_types=1);
     bcscale(8);
 
-    define('KurelPay_INIT', true);
+    define('KP_INIT', true);
 
     if (date_default_timezone_get() !== 'UTC') {
         date_default_timezone_set('UTC');
     }
 
-    if(file_exists(__DIR__ . '/pp-content/pp-include/pp-functions.php')){
-        if (isset($pp_functions_loaded)) {
+    if(file_exists(__DIR__ . '/kp-content/kp-include/kp-functions.php')){
+        if (isset($kp_functions_loaded)) {
 
         }else{
-            require __DIR__ . '/pp-content/pp-include/pp-functions.php';
+            require __DIR__ . '/kp-content/kp-include/kp-functions.php';
 
-            if (isset($pp_functions_loaded)) {
+            if (isset($kp_functions_loaded)) {
 
             }else{
-                if(file_exists(__DIR__ . '/pp-404.php')){
+                if(file_exists(__DIR__ . '/kp-404.php')){
                     http_response_code(404);
-                    require __DIR__ . '/pp-404.php';
+                    require __DIR__ . '/kp-404.php';
                     exit();
                 }else{
                     http_response_code(403);
@@ -28,9 +28,9 @@
             }
         }
     }else{
-        if(file_exists(__DIR__ . '/pp-404.php')){
+        if(file_exists(__DIR__ . '/kp-404.php')){
             http_response_code(404);
-            require __DIR__ . '/pp-404.php';
+            require __DIR__ . '/kp-404.php';
             exit();
         }else{
             http_response_code(403);
@@ -38,18 +38,18 @@
         }
     }
 
-    if(file_exists(__DIR__ . '/pp-content/pp-include/pp-adapter.php')){
-        if (isset($pp_adapter_loaded)) {
+    if(file_exists(__DIR__ . '/kp-content/kp-include/kp-adapter.php')){
+        if (isset($kp_adapter_loaded)) {
 
         }else{
-            require __DIR__ . '/pp-content/pp-include/pp-adapter.php';
+            require __DIR__ . '/kp-content/kp-include/kp-adapter.php';
 
-            if (isset($pp_adapter_loaded)) {
+            if (isset($kp_adapter_loaded)) {
 
             }else{
-                if(file_exists(__DIR__ . '/pp-404.php')){
+                if(file_exists(__DIR__ . '/kp-404.php')){
                     http_response_code(404);
-                    require __DIR__ . '/pp-404.php';
+                    require __DIR__ . '/kp-404.php';
                     exit();
                 }else{
                     http_response_code(403);
@@ -58,9 +58,9 @@
             }
         }
     }else{
-        if(file_exists(__DIR__ . '/pp-404.php')){
+        if(file_exists(__DIR__ . '/kp-404.php')){
             http_response_code(404);
-            require __DIR__ . '/pp-404.php';
+            require __DIR__ . '/kp-404.php';
             exit();
         }else{
             http_response_code(403);
@@ -118,13 +118,13 @@
     */
 
     if(!file_exists(__DIR__ . '/.maintenance')){
-        if(file_exists(__DIR__ . '/pp-config.php')){
+        if(file_exists(__DIR__ . '/kp-config.php')){
             if (isset($requriemntnoneedchecked) && $requriemntnoneedchecked === true) {
                 switch ($route) {
                     case '404':
-                        if(file_exists(__DIR__ . '/pp-404.php')){
+                        if(file_exists(__DIR__ . '/kp-404.php')){
                             http_response_code(404);
-                            require __DIR__ . '/pp-404.php';
+                            require __DIR__ . '/kp-404.php';
                         }else{
                             http_response_code(403);
                             exit('Direct access not allowed');
@@ -134,12 +134,12 @@
                     case 'login':
                     case 'forgot':
                     case '2fa':
-                        if(file_exists(__DIR__ . '/pp-content/pp-admin/'.$route.'.php')){
-                            require __DIR__ . '/pp-content/pp-admin/'.$route.'.php';
+                        if(file_exists(__DIR__ . '/kp-content/kp-admin/'.$route.'.php')){
+                            require __DIR__ . '/kp-content/kp-admin/'.$route.'.php';
                         }else{
-                            if(file_exists(__DIR__ . '/pp-404.php')){
+                            if(file_exists(__DIR__ . '/kp-404.php')){
                                 http_response_code(404);
-                                require __DIR__ . '/pp-404.php';
+                                require __DIR__ . '/kp-404.php';
                             }else{
                                 http_response_code(403);
                                 exit('Direct access not allowed');
@@ -182,8 +182,8 @@
                                     $options[$field['option_name']] = $value;
                                 }
 
-                                if(file_exists(__DIR__.'/pp-content/pp-modules/pp-gateways/'.$response_gateway['response'][0]['slug'].'/class.php')){
-                                    require_once __DIR__.'/pp-content/pp-modules/pp-gateways/'.$response_gateway['response'][0]['slug'].'/class.php';
+                                if(file_exists(__DIR__.'/kp-content/kp-modules/kp-gateways/'.$response_gateway['response'][0]['slug'].'/class.php')){
+                                    require_once __DIR__.'/kp-content/kp-modules/kp-gateways/'.$response_gateway['response'][0]['slug'].'/class.php';
 
                                     $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $response_gateway['response'][0]['slug']))) . 'Gateway';
 
@@ -221,7 +221,7 @@
                                             'email'   => $brandRow['support_email_address'],
                                             'phone'   => $brandRow['support_phone_number'],
                                             'website' => $brandRow['support_website'],
-                                            'whatsapp'=> $brandRow['whatsapp_number'],
+                                            'whatsapp'=> $brandRow['whatsakp_number'],
                                             'telegram'=> 'https://t.me/'.$brandRow['telegram'],
                                             'messenger'=> 'https://m.me/'.$brandRow['facebook_messenger'],
                                             'fb_page'=> 'https://facebook.com/'.$brandRow['facebook_page'],
@@ -277,7 +277,7 @@
                                                 'email'     => $brandRow['support_email_address'],
                                                 'phone'     => $brandRow['support_phone_number'],
                                                 'website'   => $brandRow['support_website'],
-                                                'whatsapp'  => $brandRow['whatsapp_number'],
+                                                'whatsapp'  => $brandRow['whatsakp_number'],
                                                 'telegram'  => 'https://t.me/'.$brandRow['telegram'],
                                                 'messenger' => 'https://m.me/'.$brandRow['facebook_messenger'],
                                                 'fb_page'   => 'https://facebook.com/'.$brandRow['facebook_page'],
@@ -615,7 +615,7 @@
                                         insertData($db_prefix.'customer', $columns, $values);
                                     }
 
-                                    echo json_encode(['pp_id' => $payment_id, 'pp_url' => $site_url.$path_payment.'/'.$payment_id]);
+                                    echo json_encode(['kp_id' => $payment_id, 'kp_url' => $site_url.$path_payment.'/'.$payment_id]);
                                 }else{
                                     http_response_code(400);
                                     echo json_encode([
@@ -753,7 +753,7 @@
                                             insertData($db_prefix.'customer', $columns, $values);
                                         }
 
-                                        echo json_encode(['pp_id' => $payment_id, 'pp_url' => $site_url.$path_payment.'/'.$payment_id]);
+                                        echo json_encode(['kp_id' => $payment_id, 'kp_url' => $site_url.$path_payment.'/'.$payment_id]);
                                     }else{
                                         http_response_code(400);
                                         echo json_encode([
@@ -794,19 +794,19 @@
                                     exit;
                                 }
 
-                                $pp_id = $data['pp_id'] ?? '';
+                                $kp_id = $data['kp_id'] ?? '';
 
-                                if($pp_id == ""){
+                                if($kp_id == ""){
                                     http_response_code(400);
                                     echo json_encode([
                                         'error' => [
-                                            'code' => 'INVALID_PP_ID',
+                                            'code' => 'INVALID_kp_ID',
                                             'message' => 'A valid bp id is required.'
                                         ]
                                     ]);
                                     exit;
                                 }else{
-                                    $params = [ ':ref' => $pp_id ];
+                                    $params = [ ':ref' => $kp_id ];
 
                                     $response_transaction = json_decode(getData($db_prefix.'transaction','WHERE ref = :ref', '* FROM', $params),true);
                                     if($response_transaction['status'] == true){
@@ -825,7 +825,7 @@
                                             $net = money_sub(money_add($response_transaction['response'][0]['amount'], $response_transaction['response'][0]['processing_fee']), $response_transaction['response'][0]['discount_amount']);
 
                                             $transactions = [
-                                                "pp_id" => $response_transaction['response'][0]['ref'],
+                                                "kp_id" => $response_transaction['response'][0]['ref'],
                                                 "full_name" => $customer_info['name'] ?? 'N/A',
                                                 "email_address" => $customer_info['email'] ?? 'N/A',
                                                 "mobile_number" => $customer_info['mobile'] ?? 'N/A',
@@ -849,7 +849,7 @@
                                         http_response_code(400);
                                         echo json_encode([
                                             'error' => [
-                                                'code' => 'INVALID_PP_ID',
+                                                'code' => 'INVALID_kp_ID',
                                                 'message' => 'A valid bp id is required.'
                                             ]
                                         ]);
@@ -876,19 +876,19 @@
                                         exit;
                                     }
 
-                                    $pp_id = $data['pp_id'] ?? '';
+                                    $kp_id = $data['kp_id'] ?? '';
 
-                                    if($pp_id == ""){
+                                    if($kp_id == ""){
                                         http_response_code(400);
                                         echo json_encode([
                                             'error' => [
-                                                'code' => 'INVALID_PP_ID',
+                                                'code' => 'INVALID_kp_ID',
                                                 'message' => 'A valid bp id is required.'
                                             ]
                                         ]);
                                         exit;
                                     }else{
-                                        $params = [ ':ref' => $pp_id ];
+                                        $params = [ ':ref' => $kp_id ];
 
                                         $response_transaction = json_decode(getData($db_prefix.'transaction','WHERE ref = :ref', '* FROM', $params),true);
                                         if($response_transaction['status'] == true){
@@ -914,7 +914,7 @@
                                             $net = money_sub(money_add($response_transaction['response'][0]['amount'], $response_transaction['response'][0]['processing_fee']), $response_transaction['response'][0]['discount_amount']);
 
                                             $transactions = [
-                                                "pp_id" => $response_transaction['response'][0]['ref'],
+                                                "kp_id" => $response_transaction['response'][0]['ref'],
                                                 "full_name" => $customer_info['name'] ?? 'N/A',
                                                 "email_address" => $customer_info['email'] ?? 'N/A',
                                                 "mobile_number" => $customer_info['mobile'] ?? 'N/A',
@@ -938,7 +938,7 @@
                                             http_response_code(400);
                                             echo json_encode([
                                                 'error' => [
-                                                    'code' => 'INVALID_PP_ID',
+                                                    'code' => 'INVALID_kp_ID',
                                                     'message' => 'A valid bp id is required.'
                                                 ]
                                             ]);
@@ -971,8 +971,8 @@
 
                             $response_brand = json_decode(getData($db_prefix.'brands','WHERE brand_id = :brand_id', '* FROM', $params),true);
                             if($response_brand['status'] == true){
-                                if(file_exists(__DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
-                                    require_once __DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
+                                if(file_exists(__DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
+                                    require_once __DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
 
                                     $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $response_brand['response'][0]['theme']))) . 'Theme';
 
@@ -1015,7 +1015,7 @@
                                         if($transactionRow['return_url'] == "" || $transactionRow['return_url'] == "--"){
                                             $finalUrl = '--';
                                         }else{
-                                            $finalUrl = addQueryParams($transactionRow['return_url'], ['pp_status' => $transactionRow['status'], 'transaction_ref' => $transactionRow['ref']]);
+                                            $finalUrl = addQueryParams($transactionRow['return_url'], ['kp_status' => $transactionRow['status'], 'transaction_ref' => $transactionRow['ref']]);
                                         }
                                     }
 
@@ -1057,7 +1057,7 @@
                                             'email'   => $brandRow['support_email_address'],
                                             'phone'   => $brandRow['support_phone_number'],
                                             'website' => $brandRow['support_website'],
-                                            'whatsapp'=> $brandRow['whatsapp_number'],
+                                            'whatsapp'=> $brandRow['whatsakp_number'],
                                             'telegram'=> 'https://t.me/'.$brandRow['telegram'],
                                             'messenger'=> 'https://m.me/'.$brandRow['facebook_messenger'],
                                             'fb_page'=> 'https://facebook.com/'.$brandRow['facebook_page'],
@@ -1101,18 +1101,18 @@
                                     exit('Invalid theme slug');
                                 }
                             }else{
-                                if(file_exists(__DIR__ . '/pp-404.php')){
+                                if(file_exists(__DIR__ . '/kp-404.php')){
                                     http_response_code(404);
-                                    require __DIR__ . '/pp-404.php';
+                                    require __DIR__ . '/kp-404.php';
                                 }else{
                                     http_response_code(403);
                                     exit('Direct access not allowed');
                                 }
                             }
                         }else{
-                            if(file_exists(__DIR__ . '/pp-404.php')){
+                            if(file_exists(__DIR__ . '/kp-404.php')){
                                 http_response_code(404);
-                                require __DIR__ . '/pp-404.php';
+                                require __DIR__ . '/kp-404.php';
                             }else{
                                 http_response_code(403);
                                 exit('Direct access not allowed');
@@ -1141,9 +1141,9 @@
                             }
 
                             // 3️⃣ Access data (EXACT match to sender)
-                            $pp_id = $data['pp_id'] ?? null;
+                            $kp_id = $data['kp_id'] ?? null;
 
-                            $params = [ ':ref' => $pp_id ];
+                            $params = [ ':ref' => $kp_id ];
 
                             $response_transaction = json_decode(getData($db_prefix.'transaction','WHERE ref = :ref', '* FROM', $params),true);
                             if($response_transaction['status'] == true){
@@ -1228,8 +1228,8 @@
 
                             $response_brand = json_decode(getData($db_prefix.'brands','WHERE brand_id = :brand_id', '* FROM', $params),true);
                             if($response_brand['status'] == true){
-                                if(file_exists(__DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
-                                    require_once __DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
+                                if(file_exists(__DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
+                                    require_once __DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
 
                                     $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $response_brand['response'][0]['theme']))) . 'Theme';
 
@@ -1348,7 +1348,7 @@
                                             'email'   => $brandRow['support_email_address'],
                                             'phone'   => $brandRow['support_phone_number'],
                                             'website' => $brandRow['support_website'],
-                                            'whatsapp'=> $brandRow['whatsapp_number'],
+                                            'whatsapp'=> $brandRow['whatsakp_number'],
                                             'telegram'=> $brandRow['telegram'],
                                         ],
 
@@ -1382,18 +1382,18 @@
                                     exit('Invalid theme slug');
                                 }
                             }else{
-                                if(file_exists(__DIR__ . '/pp-404.php')){
+                                if(file_exists(__DIR__ . '/kp-404.php')){
                                     http_response_code(404);
-                                    require __DIR__ . '/pp-404.php';
+                                    require __DIR__ . '/kp-404.php';
                                 }else{
                                     http_response_code(403);
                                     exit('Direct access not allowed');
                                 }
                             }
                         }else{
-                            if(file_exists(__DIR__ . '/pp-404.php')){
+                            if(file_exists(__DIR__ . '/kp-404.php')){
                                 http_response_code(404);
-                                require __DIR__ . '/pp-404.php';
+                                require __DIR__ . '/kp-404.php';
                             }else{
                                 http_response_code(403);
                                 exit('Direct access not allowed');
@@ -1411,8 +1411,8 @@
 
                             $response_brand = json_decode(getData($db_prefix.'brands','WHERE brand_id = :brand_id', '* FROM', $params),true);
                             if($response_brand['status'] == true){
-                                if(file_exists(__DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
-                                    require_once __DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
+                                if(file_exists(__DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
+                                    require_once __DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
 
                                     $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $response_brand['response'][0]['theme']))) . 'Theme';
 
@@ -1458,7 +1458,7 @@
                                             'email'   => $brandRow['support_email_address'],
                                             'phone'   => $brandRow['support_phone_number'],
                                             'website' => $brandRow['support_website'],
-                                            'whatsapp'=> $brandRow['whatsapp_number'],
+                                            'whatsapp'=> $brandRow['whatsakp_number'],
                                             'telegram'=> $brandRow['telegram'],
                                         ],
 
@@ -1490,9 +1490,9 @@
                                     exit('Invalid theme slug');
                                 }
                             }else{
-                                if(file_exists(__DIR__ . '/pp-404.php')){
+                                if(file_exists(__DIR__ . '/kp-404.php')){
                                     http_response_code(404);
-                                    require __DIR__ . '/pp-404.php';
+                                    require __DIR__ . '/kp-404.php';
                                 }else{
                                     http_response_code(403);
                                     exit('Direct access not allowed');
@@ -1507,8 +1507,8 @@
 
                                 $response_brand = json_decode(getData($db_prefix.'brands','WHERE brand_id = :brand_id', '* FROM', $params),true);
                                 if($response_brand['status'] == true){
-                                    if(file_exists(__DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
-                                        require_once __DIR__.'/pp-content/pp-modules/pp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
+                                    if(file_exists(__DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php')){
+                                        require_once __DIR__.'/kp-content/kp-modules/kp-themes/'.$response_brand['response'][0]['theme'].'/class.php';
 
                                         $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $response_brand['response'][0]['theme']))) . 'Theme';
 
@@ -1608,7 +1608,7 @@
                                                 'email'   => $brandRow['support_email_address'],
                                                 'phone'   => $brandRow['support_phone_number'],
                                                 'website' => $brandRow['support_website'],
-                                                'whatsapp'=> $brandRow['whatsapp_number'],
+                                                'whatsapp'=> $brandRow['whatsakp_number'],
                                                 'telegram'=> $brandRow['telegram'],
                                             ],
 
@@ -1640,18 +1640,18 @@
                                         exit('Invalid theme slug');
                                     }
                                 }else{
-                                    if(file_exists(__DIR__ . '/pp-404.php')){
+                                    if(file_exists(__DIR__ . '/kp-404.php')){
                                         http_response_code(404);
-                                        require __DIR__ . '/pp-404.php';
+                                        require __DIR__ . '/kp-404.php';
                                     }else{
                                         http_response_code(403);
                                         exit('Direct access not allowed');
                                     }
                                 }
                             }else{
-                                if(file_exists(__DIR__ . '/pp-404.php')){
+                                if(file_exists(__DIR__ . '/kp-404.php')){
                                     http_response_code(404);
-                                    require __DIR__ . '/pp-404.php';
+                                    require __DIR__ . '/kp-404.php';
                                 }else{
                                     http_response_code(403);
                                     exit('Direct access not allowed');
@@ -1663,12 +1663,12 @@
                     case $path_admin:
                         $_GET['page_name'] = $param1;
 
-                        if(file_exists(__DIR__ . '/pp-content/pp-admin/index.php')){
-                            require __DIR__ . '/pp-content/pp-admin/index.php';
+                        if(file_exists(__DIR__ . '/kp-content/kp-admin/index.php')){
+                            require __DIR__ . '/kp-content/kp-admin/index.php';
                         }else{
-                            if(file_exists(__DIR__ . '/pp-404.php')){
+                            if(file_exists(__DIR__ . '/kp-404.php')){
                                 http_response_code(404);
-                                require __DIR__ . '/pp-404.php';
+                                require __DIR__ . '/kp-404.php';
                             }else{
                                 http_response_code(403);
                                 exit('Direct access not allowed');
@@ -1678,16 +1678,16 @@
 
                     case $path_cron:
                         if($param1 == ""){
-                            if(file_exists(__DIR__ . '/pp-404.php')){
+                            if(file_exists(__DIR__ . '/kp-404.php')){
                                 http_response_code(404);
-                                require __DIR__ . '/pp-404.php';
+                                require __DIR__ . '/kp-404.php';
                             }else{
                                 http_response_code(403);
                                 exit('Direct access not allowed');
                             }
                         }else{
                             if(escape_string($param1) == get_env('cron-job')){
-                                $lockFile = __DIR__ . '/pp-media/storage/cron.lock';
+                                $lockFile = __DIR__ . '/kp-media/storage/cron.lock';
                                 $maxLockTime = 60 * 10;
 
                                 header('Content-Type: application/json');
@@ -1712,8 +1712,8 @@
 
                                         $manifest = json_decode(file_get_contents('https://updates.kurelpay.com/manifest.json'), true);
 
-                                        $current_code = $kurelpay_current_version['version_code'];
-                                        $current_name = $kurelpay_current_version['version_name'];
+                                        $current_code = $kp_current_version['version_code'];
+                                        $current_name = $kp_current_version['version_name'];
 
                                         if(get_env('system-settings-update_channel') == "" || get_env('system-settings-update_channel') == "--" || get_env('system-settings-update_channel') == "stable"){
                                             $update_channel = 'stable';
@@ -1797,7 +1797,7 @@
                                                     $net = money_sub(money_add($row['amount'], $row['processing_fee']), $row['discount_amount']);
 
                                                     $all_transactions[] = [
-                                                        "pp_id" => $row['ref'],
+                                                        "kp_id" => $row['ref'],
                                                         "full_name" => $customer_info['name'] ?? 'N/A',
                                                         "email_address" => $customer_info['email'] ?? 'N/A',
                                                         "mobile_number" => $customer_info['mobile'] ?? 'N/A',
@@ -1820,7 +1820,7 @@
 
                                                     }else{
                                                         $ipnData = [
-                                                            "pp_id" => $row['ref'],
+                                                            "kp_id" => $row['ref'],
                                                             "full_name" => $customer_info['name'] ?? 'N/A',
                                                             "email_address" => $customer_info['email'] ?? 'N/A',
                                                             "mobile_number" => $customer_info['mobile'] ?? 'N/A',
@@ -1971,9 +1971,9 @@
                                 //webhook pending
                                 unlink($lockFile);
                             }else{
-                                if(file_exists(__DIR__ . '/pp-404.php')){
+                                if(file_exists(__DIR__ . '/kp-404.php')){
                                     http_response_code(404);
-                                    require __DIR__ . '/pp-404.php';
+                                    require __DIR__ . '/kp-404.php';
                                 }else{
                                     http_response_code(403);
                                     exit('Direct access not allowed');
@@ -1990,9 +1990,9 @@
                         }
                         break;
                     default:
-                        if(file_exists(__DIR__ . '/pp-404.php')){
+                        if(file_exists(__DIR__ . '/kp-404.php')){
                             http_response_code(404);
-                            require __DIR__ . '/pp-404.php';
+                            require __DIR__ . '/kp-404.php';
                         }else{
                             http_response_code(403);
                             exit('Direct access not allowed');
@@ -2000,12 +2000,12 @@
                         break;
                 }
             }else{
-                if(file_exists(__DIR__ . '/pp-requirement.php')){
-                    require __DIR__ . '/pp-requirement.php';
+                if(file_exists(__DIR__ . '/kp-requirement.php')){
+                    require __DIR__ . '/kp-requirement.php';
                 }else{
-                    if(file_exists(__DIR__ . '/pp-404.php')){
+                    if(file_exists(__DIR__ . '/kp-404.php')){
                         http_response_code(404);
-                        require __DIR__ . '/pp-404.php';
+                        require __DIR__ . '/kp-404.php';
                     }else{
                         http_response_code(403);
                         exit('Direct access not allowed');
@@ -2013,12 +2013,12 @@
                 }
             }
         }else{
-            if(file_exists(__DIR__ . '/pp-content/pp-install/index.php')){
-                require __DIR__ . '/pp-content/pp-install/index.php';
+            if(file_exists(__DIR__ . '/kp-content/kp-install/index.php')){
+                require __DIR__ . '/kp-content/kp-install/index.php';
             }else{
-                if(file_exists(__DIR__ . '/pp-404.php')){
+                if(file_exists(__DIR__ . '/kp-404.php')){
                     http_response_code(404);
-                    require __DIR__ . '/pp-404.php';
+                    require __DIR__ . '/kp-404.php';
                 }else{
                     http_response_code(403);
                     exit('Direct access not allowed');
@@ -2026,12 +2026,12 @@
             }
         }
     }else{
-        if(file_exists(__DIR__ . '/pp-maintenance.php')){
-            require __DIR__ . '/pp-maintenance.php';
+        if(file_exists(__DIR__ . '/kp-maintenance.php')){
+            require __DIR__ . '/kp-maintenance.php';
         }else{
-            if(file_exists(__DIR__ . '/pp-404.php')){
+            if(file_exists(__DIR__ . '/kp-404.php')){
                 http_response_code(404);
-                require __DIR__ . '/pp-404.php';
+                require __DIR__ . '/kp-404.php';
             }else{
                 http_response_code(403);
                 exit('Direct access not allowed');
